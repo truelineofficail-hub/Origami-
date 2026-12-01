@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="pre plh">
+
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="application-name" content="Origami">
+ <meta name="apple-mobile-web-app-title" content="Origami">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="theme-color" content="#EAF6FE">
+ <link rel="manifest" href="manifest.webmanifest">
+ <link rel="icon" type="image/svg+xml" href="icons/origami-icon.svg">
+ <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+ <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+ <title>Origami</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+ <style>
+  :root {
+   --sky: #4FA9E8;
+   --tint: #A9D8F5;
+   --pale: #EAF6FE;
+   --white: #fff;
+   --navy: #12395C;
+   --mute: #5E86A8;
+   --peach: #FFD9B8;
+   --glass: rgba(255, 255, 255, .7);
+   --line: rgba(79, 169, 232, .25);
+   --shadow: 0 18px 50px rgba(79, 169, 232, .18);
+   --bg1: #fff;
+   --bg2: #F1F8FE;
+   --nav: rgba(255, 255, 255, .72);
+   box-sizing: border-box;
+   padding-top: env(safe-area-inset-top, 0px);
+   padding-bottom: env(safe-area-inset-bottom, 0px)
+  }
+  
+  @media(prefers-color-scheme:dark) {
+   :root:not([data-theme="light"]) {
+    --white: #0d2238;
+    --navy: #EAF6FE;
+    --mute: #9cc0dc;
+    --glass: rgba(20, 48, 76, .62);
+    --line: rgba(169, 216, 245, .22);
+    --bg1: #0b1d30;
+    --bg2: #10304d;
+    --nav: rgba(11, 29, 48, .72)
+   }
+  }
+  
+  * {
+   box-sizing: border-box;
+   margin: 0
+  }
+  
+  html {
+   scroll-behavior: smooth
+  }
+  
+  body {
+   font-family: 'DM Sans', system-ui, sans-serif;
+   color: var(--mute);
+   background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 22%, var(--bg1) 45%, var(--bg2) 70%, var(--bg1) 88%, var(--bg2) 100%);
+   line-height: 1.8;
+   overflow-x: hidden;
+   -webkit-font-smoothing: antialiased
+  }
+  
+  h1,
+  h2 {
+   font-family: 'Cormorant Garamond', Georgia, serif;
+   font-weight: 300;
+   color: var(--navy);
+   letter-spacing: .03em;
+   line-height: 1.1
+  }
+  
+  h1 {
+   font-size: clamp(46px, 9vw, 96px)
+  }
+  
+  h2 {
+   font-size: clamp(34px, 5vw, 58px)
+  }
+  
+  #wrap {
+   position: relative
+  }
+  
+  section {
+   min-height: 100svh;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: clamp(30px, 7vw, 100px);
+   padding: clamp(84px, 10vw, 120px) clamp(24px, 7vw, 90px) clamp(40px, 8vw, 90px);
+   position: relative;
+   overflow: hidden
+  }
+  
+  section:nth-of-type(odd):not(.hero) {
+   flex-direction: row-reverse
+  }
+  
+  .copy {
+   flex: 1;
+   max-width: 460px;
+   position: relative;
+   z-index: 2
+  }
+  
+  .eyebrow {
+   font-size: 11px;
+   letter-spacing: .3em;
+   text-transform: uppercase;
+   color: var(--sky);
+   display: inline-flex;
+   align-items: center;
+   gap: 10px
+  }
+  
+  .eyebrow:before {
+   content: "";
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background: var(--peach)
+  }
+  
+  .age {
+   font-family: 'Cormorant Garamond', serif;
+   font-weight: 300;
+   font-size: clamp(96px, 16vw, 190px);
+   line-height: .85;
+   letter-spacing: .02em;
+   margin: 12px 0 6px;
+   color: transparent;
+   -webkit-text-stroke: 1.2px var(--tint);
+   opacity: .9
+  }
+  
+  p {
+   font-size: 16px;
+   max-width: 360px;
+   margin-top: 14px
+  }
+  
+  .btn {
+   display: inline-flex;
+   margin-top: 30px;
+   padding: 14px 30px;
+   border-radius: 99px;
+   font: 500 14px 'DM Sans', sans-serif;
+   border: 1.5px solid transparent;
+   cursor: pointer;
+   text-decoration: none;
+   transition: transform .3s, box-shadow .3s
+  }
+  
+  .btn.primary {
+   background: linear-gradient(135deg, #7CC4F2, #4FA9E8);
+   color: #fff
+  }
+  
+  .btn.primary:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 12px 32px rgba(79, 169, 232, .45)
+  }
+  
+  .btn.ghost {
+   background: var(--white);
+   color: var(--sky);
+   border-color: var(--sky)
+  }
+  
+  .btn.ghost:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 10px 26px rgba(79, 169, 232, .25)
+  }
+  
+  .card {
+   flex: 1;
+   display: flex;
+   justify-content: center;
+   position: relative;
+   z-index: 1
+  }
+  
+  
+  
+  .hero {
+   flex-direction: row !important;
+   text-align: left
+  }
+  
+  .hero p {
+   margin-top: 18px;
+   font-size: 17px
+  }
+  
+  .cue {
+   display: inline-flex;
+   gap: 12px;
+   align-items: center;
+   margin-top: 34px;
+   font-size: 11px;
+   letter-spacing: .24em;
+   text-transform: uppercase;
+   color: var(--sky);
+   text-decoration: none
+  }
+  
+  .cue i {
+   width: 40px;
+   height: 1px;
+   background: var(--sky);
+   animation: pulse 2s infinite
+  }
+  
+  @keyframes pulse {
+   50% {
+    width: 68px
+   }
+  }
+  
+  .cloud {
+   position: absolute;
+   border-radius: 99px;
+   background: #fff;
+   filter: blur(22px);
+   opacity: .85;
+   animation: float 12s ease-in-out infinite alternate;
+   pointer-events: none
+  }
+  
+  .cloud:before,
+  .cloud:after {
+   content: "";
+   position: absolute;
+   background: #fff;
+   border-radius: 50%
+  }
+  
+  .cloud:before {
+   width: 50%;
+   height: 180%;
+   left: 14%;
+   top: -80%
+  }
+  
+  .cloud:after {
+   width: 38%;
+   height: 140%;
+   right: 14%;
+   top: -50%
+  }
+  
+  .glow {
+   position: absolute;
+   border-radius: 50%;
+   background: radial-gradient(circle, rgba(169, 216, 245, .7), transparent 68%);
+   pointer-events: none;
+   animation: float 16s ease-in-out infinite alternate
+  }
+  
+  .sun {
+   background: radial-gradient(circle, rgba(255, 217, 184, .6), transparent 68%)
+  }
+  
+  @keyframes float {
+   from {
+    transform: translate(0, 0)
+   }
+   
+   to {
+    transform: translate(34px, -22px)
+   }
+  }
+  
+  @media(prefers-color-scheme:dark) {
+   :root:not([data-theme="light"]) .cloud {
+    background: #a9d8f5;
+    opacity: .1
+   }
+   
+   :root:not([data-theme="light"]) .cloud:before,
+   :root:not([data-theme="light"]) .cloud:after {
+    background: #a9d8f5
+   }
+  }
+  
+  .rv {
+   opacity: 0;
+   transform: translateY(28px);
+   transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1)
+  }
+  
+  .rv.in {
+   opacity: 1;
+   transform: none
+  }
+  
+  #path {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   pointer-events: none;
+   z-index: 15;
+   overflow: visible
+  }
+  
+  #plane {
+   position: absolute;
+   left: 0;
+   top: 0;
+   width: clamp(60px, 8vw, 96px);
+   z-index: 20;
+   pointer-events: none;
+   will-change: transform;
+   filter: drop-shadow(0 14px 14px rgba(79, 169, 232, .35))
+  }
+  
+  #plane svg {
+   width: 100%;
+   display: block;
+   overflow: visible
+  }
+  
+  nav {
+   position: fixed;
+   z-index: 50;
+   top: 0;
+   left: 0;
+   right: 0;
+   background: var(--nav);
+   backdrop-filter: blur(16px);
+   -webkit-backdrop-filter: blur(16px);
+   border-bottom: 1px solid var(--line);
+   padding-top: env(safe-area-inset-top, 0px)
+  }
+  
+  nav div {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   height: 58px;
+   padding: 0 24px;
+   max-width: 1200px;
+   margin: 0 auto
+  }
+  
+  .logo {
+   font-family: 'Cormorant Garamond', serif;
+   font-size: 22px;
+   letter-spacing: .08em;
+   color: var(--navy);
+   display: flex;
+   gap: 10px;
+   align-items: center
+  }
+  
+  .bar {
+   position: fixed;
+   z-index: 60;
+   left: 0;
+   top: 0;
+   height: 2px;
+   background: linear-gradient(90deg, var(--tint), var(--sky));
+   width: 0
+  }
+  
+  .dots {
+   position: fixed;
+   z-index: 40;
+   right: 12px;
+   top: 50%;
+   transform: translateY(-50%);
+   display: flex;
+   flex-direction: column;
+   gap: 14px
+  }
+  
+  .dots button {
+   width: 8px;
+   height: 8px;
+   border-radius: 50%;
+   border: 1.5px solid var(--sky);
+   background: var(--white);
+   padding: 0;
+   cursor: pointer;
+   transition: .3s
+  }
+  
+  .dots button.on {
+   background: var(--sky);
+   transform: scale(1.5)
+  }
+  
+  .end {
+   padding: 40px 24px 56px;
+   text-align: center;
+   font-family: 'Cormorant Garamond', serif;
+   font-size: 22px;
+   color: var(--navy);
+   letter-spacing: .06em
+  }
+  
+  .modal {
+   position: fixed;
+   inset: 0;
+   z-index: 80;
+   background: rgba(18, 57, 92, .4);
+   backdrop-filter: blur(14px);
+   -webkit-backdrop-filter: blur(14px);
+   display: none;
+   align-items: center;
+   justify-content: center;
+   padding: 20px
+  }
+  
+  .modal.open {
+   display: flex
+  }
+  
+  .paper {
+   background: #fff;
+   color: #12395C;
+   width: min(580px, 100%);
+   max-height: 84svh;
+   overflow: auto;
+   padding: clamp(28px, 6vw, 52px);
+   border-radius: 28px;
+   position: relative;
+   border: 1px solid #cfe6f8;
+   box-shadow: 0 30px 80px rgba(79, 169, 232, .35)
+  }
+  
+  .paper small {
+   font-size: 11px;
+   letter-spacing: .26em;
+   color: #4FA9E8
+  }
+  
+  .paper h3 {
+   font-family: 'Cormorant Garamond', serif;
+   font-weight: 400;
+   font-size: clamp(30px, 5vw, 42px);
+   margin: 10px 0 14px
+  }
+  
+  .paper div {
+   white-space: pre-line;
+   font-family: 'Cormorant Garamond', serif;
+   font-size: 20px;
+   line-height: 1.7;
+   color: #4a6f8f
+  }
+  
+  .paper .x {
+   position: absolute;
+   right: 20px;
+   top: 12px;
+   border: 0;
+   background: none;
+   font-size: 28px;
+   cursor: pointer;
+   color: #5E86A8
+  }
+  
+  @media(max-width:760px) {
+
+   section,
+   section:nth-of-type(odd):not(.hero),
+   .hero {
+    flex-direction: column !important;
+    gap: 28px;
+    justify-content: center;
+    text-align: left
+   }
+   
+   .copy {
+    max-width: none
+   }
+   
+   .dots {
+    right: 7px
+   }
+  }
+  
+  @media(prefers-reduced-motion:reduce) {
+   * {
+    animation: none !important;
+    transition: none !important
+   }
+   
+   .rv {
+    opacity: 1;
+    transform: none
+   }
+   
+   html {
+    scroll-behavior: auto
+   }
+  }
+  
+  .glow {
+   background: radial-gradient(circle, rgba(150, 205, 245, .55), transparent 68%)
+  }
+  
+  .pol {
+   margin: 0;
+   position: relative;
+   background: #fff;
+   padding: 14px 14px 0;
+   width: min(100%, 330px);
+   border-radius: 6px;
+   box-shadow: 0 2px 5px rgba(18, 57, 92, .06), 0 28px 55px rgba(79, 169, 232, .28);
+   transform: rotate(var(--r, -3deg));
+   transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s
+  }
+  
+  .pol:hover {
+   transform: rotate(0) translateY(-8px);
+   box-shadow: 0 2px 5px rgba(18, 57, 92, .06), 0 36px 70px rgba(79, 169, 232, .36)
+  }
+  
+  .pol:before {
+   content: "";
+   position: absolute;
+   top: -13px;
+   left: 50%;
+   width: 86px;
+   height: 26px;
+   transform: translateX(-50%) rotate(-3deg);
+   background: rgba(169, 216, 245, .65);
+   border-radius: 2px
+  }
+  
+  .pol img {
+   width: 100%;
+   aspect-ratio: 4/5;
+   object-fit: cover;
+   object-position: center 15%;
+   display: block;
+   border-radius: 2px;
+   background: #EAF6FE
+  }
+  
+  .pol figcaption {
+   font-family: 'Caveat', cursive;
+   font-size: 27px;
+   line-height: 1;
+   color: #12395C;
+   text-align: center;
+   padding: 14px 0 18px
+  }
+  
+  @media(max-width:760px) {
+
+   .pol,
+   .hero .pol {
+    width: min(72%, 270px)
+   }
+  }
+  
+  .glow {
+   background: radial-gradient(circle, rgba(190, 225, 248, .45), transparent 68%)
+  }
+  
+  .sun {
+   background: radial-gradient(circle, rgba(255, 217, 184, .35), transparent 68%)
+  }
+  
+  section {
+   padding-top: clamp(48px, 7vw, 90px)
+  }
+  
+  .cluster {
+   position: relative;
+   width: min(100%, 440px);
+   height: 500px
+  }
+  
+  .cluster .pol {
+   position: absolute;
+   width: 56%
+  }
+  
+  .cluster .a {
+   left: 20%;
+   top: 8%;
+   z-index: 3
+  }
+  
+  .cluster .b {
+   right: -2%;
+   top: 0;
+   width: 42%;
+   z-index: 2
+  }
+  
+  .cluster .c {
+   left: 0;
+   bottom: 0;
+   width: 44%;
+   z-index: 4
+  }
+  
+  .cluster .pol figcaption {
+   font-size: 20px;
+   padding: 10px 0 12px
+  }
+  
+  .cluster .a figcaption {
+   font-size: 25px
+  }
+  
+  @media(max-width:760px) {
+   .cluster {
+    height: 400px;
+    width: min(100%, 340px)
+   }
+   
+   .cluster .pol {
+    width: 56% !important
+   }
+   
+   .cluster .b,
+   .cluster .c {
+    width: 42% !important
+   }
+  }
+  
+  .dots {
+   display: none
+  }
+  
+  @media(max-width:760px) {
+   .card {
+    width: 100%;
+    flex: none
+   }
+   
+   .pol,
+   .hero .pol {
+    width: min(72vw, 270px)
+   }
+   
+   .cluster {
+    width: min(88vw, 340px);
+    height: 410px
+   }
+  }
+  
+  .modal {
+   display: none;
+   background: rgba(220, 238, 252, .72);
+   backdrop-filter: blur(16px);
+   -webkit-backdrop-filter: blur(16px);
+   perspective: 1000px
+  }
+  
+  .modal.show {
+   display: flex
+  }
+  
+  .env {
+   --w: min(84vw, 340px);
+   position: absolute;
+   left: 50%;
+   top: 50%;
+   width: var(--w);
+   height: calc(var(--w)*.66);
+   margin-left: calc(var(--w)/-2);
+   margin-top: calc(var(--w)*-.33);
+   perspective: 900px;
+   opacity: 0;
+   transform: translateY(70px) scale(.8) rotate(-5deg);
+   transition: transform .9s cubic-bezier(.2, .9, .2, 1), opacity .5s;
+   filter: drop-shadow(0 24px 30px rgba(79, 169, 232, .3));
+   cursor: pointer
+  }
+  
+  .env>* {
+   position: absolute
+  }
+  
+  .modal.open .env {
+   opacity: 1;
+   transform: none
+  }
+  
+  .env .back {
+   inset: 0;
+   border-radius: 10px;
+   background: #c4e2f8;
+   z-index: 0
+  }
+  
+  .env .sheet {
+   left: 7%;
+   right: 7%;
+   top: 7%;
+   height: 84%;
+   z-index: 2;
+   background: #fff repeating-linear-gradient(transparent 0 17px, #e3f1fc 17px 18px) 0 26px;
+   border-radius: 6px;
+   box-shadow: 0 2px 8px rgba(79, 169, 232, .2);
+   transition: transform 1s cubic-bezier(.3, .7, .2, 1)
+  }
+  
+  .env .front {
+   inset: 0;
+   z-index: 3;
+   border-radius: 10px;
+   background: linear-gradient(160deg, #f1f9ff, #d4eafb);
+   clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)
+  }
+  
+  .env .flap {
+   left: 0;
+   right: 0;
+   top: 0;
+   height: 56%;
+   z-index: 4;
+   background: linear-gradient(#cde6f9, #b9dcf6);
+   clip-path: polygon(0 0, 100% 0, 50% 100%);
+   transform-origin: top;
+   transition: transform .85s cubic-bezier(.5, 0, .2, 1), z-index 0s .4s
+  }
+  
+  .env .seal {
+   left: 50%;
+   top: 56%;
+   width: 15%;
+   aspect-ratio: 1;
+   border-radius: 50%;
+   z-index: 5;
+   transform: translate(-50%, -50%);
+   background: radial-gradient(circle at 35% 30%, #fff0e0, #FFD9B8 60%, #f2b88a);
+   box-shadow: 0 4px 10px rgba(242, 184, 138, .5);
+   transition: opacity .3s, transform .5s
+  }
+  
+  .modal.flap .flap {
+   transform: rotateX(180deg);
+   z-index: 1
+  }
+  
+  .modal.flap .seal {
+   opacity: 0;
+   transform: translate(-50%, -50%) scale(.4)
+  }
+  
+  .modal.out .sheet {
+   transform: translateY(-64%)
+  }
+  
+  .modal.read .env {
+   opacity: 0;
+   transform: translateY(90px) scale(.9);
+   transition: transform .7s ease, opacity .5s;
+   pointer-events: none
+  }
+  
+  .modal .paper {
+   opacity: 0;
+   transform: translateY(-10%) scale(.88);
+   pointer-events: none;
+   transition: opacity .6s .15s, transform .8s cubic-bezier(.2, .9, .2, 1) .15s
+  }
+  
+  .modal.read .paper {
+   opacity: 1;
+   transform: none;
+   pointer-events: auto
+  }
+  
+  .hero {
+   flex-direction: column !important;
+   text-align: center;
+   justify-content: center;
+   gap: clamp(36px, 6vw, 64px)
+  }
+  
+  .hero .copy {
+   flex: none;
+   max-width: 680px
+  }
+  
+  .hero p {
+   margin: 16px auto 0;
+   font-size: 18px;
+   letter-spacing: .04em
+  }
+  
+  .fan {
+   --pw: min(210px, calc((100vw - 48px)/3.6));
+   display: flex;
+   justify-content: center;
+   align-items: flex-start;
+   position: relative;
+   z-index: 2;
+   padding-top: 10px
+  }
+  
+  .hero .fan .pol {
+   width: var(--pw);
+   margin-left: calc(var(--pw)*-.36);
+   padding: 8px 8px 0;
+   border-radius: 4px;
+   transform: translateY(var(--y)) rotate(var(--r));
+   animation: rise .95s cubic-bezier(.2, .9, .2, 1) backwards;
+   animation-delay: calc(var(--i)*.12s + .25s)
+  }
+  
+  .hero .fan .pol:first-child {
+   margin-left: 0
+  }
+  
+  .hero .fan .pol:before {
+   width: 46%;
+   height: 16px;
+   top: -9px
+  }
+  
+  .hero .fan .pol img {
+   aspect-ratio: 1/1.15
+  }
+  
+  .hero .fan .pol figcaption {
+   font-size: clamp(15px, 3.6vw, 22px);
+   padding: 8px 0 10px
+  }
+  
+  .hero .fan .pol:hover {
+   z-index: 9;
+   transform: translateY(calc(var(--y) - 16px)) rotate(0deg) scale(1.05)
+  }
+  
+  @keyframes rise {
+   from {
+    opacity: 0;
+    transform: translateY(90px) rotate(0deg)
+   }
+  }
+  
+  .env .plane {
+   z-index: 2;
+   left: 50%;
+   top: 50%;
+   width: 26%;
+   margin: -9% 0 0 -13%;
+   opacity: 0;
+   overflow: visible
+  }
+  
+  .modal.fly .plane {
+   animation: pfly 1.25s cubic-bezier(.45, .05, .4, 1) forwards
+  }
+  
+  @keyframes pfly {
+   0% {
+    opacity: 1;
+    transform: translate(-60vw, -150px) rotate(18deg) scale(1.1)
+   }
+   
+   45% {
+    opacity: 1;
+    transform: translate(-90%, -50px) rotate(8deg)
+   }
+   
+   75% {
+    opacity: 1;
+    transform: translate(-5%, -6px) rotate(0deg)
+   }
+   
+   100% {
+    opacity: 0;
+    transform: translate(30%, 0) rotate(0deg) scale(.8)
+   }
+  }
+  
+  .modal.bump .env {
+   animation: bump .55s ease
+  }
+  
+  @keyframes bump {
+   40% {
+    transform: scale(1.08) rotate(-1.5deg)
+   }
+  }
+  
+  .lbtn {
+   display: inline-flex;
+   align-items: center;
+   gap: 14px;
+   margin-top: 30px;
+   padding: 7px 24px 7px 7px;
+   border-radius: 99px;
+   border: 1px solid rgba(79, 169, 232, .28);
+   background: rgba(255, 255, 255, .78);
+   backdrop-filter: blur(12px);
+   -webkit-backdrop-filter: blur(12px);
+   color: #12395C;
+   font: 500 15px 'DM Sans', sans-serif;
+   letter-spacing: .02em;
+   cursor: pointer;
+   box-shadow: 0 10px 30px rgba(79, 169, 232, .16);
+   transition: transform .3s, box-shadow .3s, border-color .3s
+  }
+  
+  .lbtn .ic {
+   position: relative;
+   width: 42px;
+   height: 42px;
+   border-radius: 50%;
+   background: linear-gradient(135deg, #8ccdf5, #4FA9E8);
+   display: grid;
+   place-items: center;
+   transition: transform .4s cubic-bezier(.2, .9, .2, 1)
+  }
+  
+  .lbtn .ic:after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   border-radius: 50%;
+   animation: ring 2.8s ease-out infinite
+  }
+  
+  @keyframes ring {
+   0% {
+    box-shadow: 0 0 0 0 rgba(79, 169, 232, .4)
+   }
+   
+   70%,
+   100% {
+    box-shadow: 0 0 0 14px rgba(79, 169, 232, 0)
+   }
+  }
+  
+  .lbtn svg {
+   width: 22px;
+   height: 22px;
+   stroke: #fff;
+   fill: none;
+   stroke-width: 1.5;
+   stroke-linecap: round;
+   stroke-linejoin: round
+  }
+  
+  .lbtn .fl {
+   transition: transform .35s;
+   transform-origin: 12px 7.5px
+  }
+  
+  .lbtn .ar {
+   font-style: normal;
+   color: #4FA9E8;
+   transition: transform .3s
+  }
+  
+  .lbtn:hover {
+   transform: translateY(-3px);
+   border-color: #4FA9E8;
+   box-shadow: 0 16px 38px rgba(79, 169, 232, .3)
+  }
+  
+  .lbtn:hover .ic {
+   transform: rotate(-8deg) scale(1.08)
+  }
+  
+  .lbtn:hover .fl {
+   transform: translateY(-1.6px) scaleY(.8)
+  }
+  
+  .lbtn:hover .ar {
+   transform: translateX(5px)
+  }
+  
+  .lbtn:active {
+   transform: scale(.98)
+  }
+  
+  #path {
+   z-index: 0
+  }
+  
+  #trail {
+   opacity: .4
+  }
+  
+  .hero .fan .pol figcaption {
+   text-align: left;
+   padding-left: 6px
+  }
+  
+  .hero .fan .pol:last-child figcaption {
+   text-align: center;
+   padding-left: 0
+  }
+  
+  @media(max-width:760px) {
+
+   section,
+   section:nth-of-type(odd):not(.hero) {
+    padding: 84px 26px 56px
+   }
+   
+   .hero {
+    padding-top: 70px !important
+   }
+   
+   .age {
+    font-size: 92px
+   }
+  }
+  
+  .pol[data-l] {
+   cursor: pointer;
+   -webkit-tap-highlight-color: transparent
+  }
+  
+  .pol[data-l]:active {
+   scale: .98
+  }
+  
+  .tapbadge {
+   position: absolute;
+   right: 14px;
+   bottom: 12px;
+   width: 38px;
+   height: 38px;
+   border-radius: 50%;
+   background: linear-gradient(135deg, #8ccdf5, #4FA9E8);
+   display: grid;
+   place-items: center;
+   z-index: 2;
+   box-shadow: 0 6px 14px rgba(79, 169, 232, .35);
+   animation: ring 2.8s ease-out infinite
+  }
+  
+  .tapbadge svg {
+   width: 20px;
+   height: 20px;
+   stroke: #fff;
+   fill: none;
+   stroke-width: 1.5;
+   stroke-linecap: round;
+   stroke-linejoin: round
+  }
+  
+  .hero .fan .pol .tapbadge {
+   display: none
+  }
+  
+  .modal .paper {
+   width: min(540px, 92vw);
+   max-height: none;
+   padding: 0;
+   overflow: visible;
+   background: none;
+   border: 0;
+   box-shadow: none;
+   display: flex;
+   flex-direction: column;
+   border-radius: 0
+  }
+  
+  .paper .roll {
+   flex: none;
+   position: relative;
+   z-index: 2;
+   height: 24px;
+   margin: 0 -10px;
+   border-radius: 12px;
+   background: linear-gradient(180deg, #a9cfee, #f7fbff 40%, #c9e3f6 75%, #9cc6e8);
+   box-shadow: 0 8px 18px rgba(79, 169, 232, .28)
+  }
+  
+  .paper .roll:before,
+  .paper .roll:after {
+   content: "";
+   position: absolute;
+   top: 1px;
+   width: 22px;
+   height: 22px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 30%, #fff3e6, #FFD9B8 65%, #efb88e);
+   box-shadow: 0 2px 6px rgba(239, 184, 142, .5)
+  }
+  
+  .paper .roll:before {
+   left: -8px
+  }
+  
+  .paper .roll:after {
+   right: -8px
+  }
+  
+  .paper .body {
+   max-height: 0;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+   scrollbar-width: none;
+   padding: 30px clamp(24px, 6vw, 40px) 36px;
+   margin: 0 6px;
+   background-image: repeating-linear-gradient(180deg, rgba(79, 169, 232, .22) 0, rgba(79, 169, 232, .22) 1px, transparent 1px, transparent 150px), repeating-linear-gradient(180deg, #ffffff 0, #e7f3fc 150px);
+   background-attachment: local, local;
+   box-shadow: inset 12px 0 16px -14px rgba(79, 169, 232, .35), inset -12px 0 16px -14px rgba(79, 169, 232, .35);
+   transition: max-height 1.2s cubic-bezier(.3, .8, .2, 1) .2s;
+   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16px, #000 calc(100% - 26px), transparent 100%);
+   mask-image: linear-gradient(180deg, transparent 0, #000 16px, #000 calc(100% - 26px), transparent 100%)
+  }
+  
+  .paper .body::-webkit-scrollbar {
+   display: none
+  }
+  
+  .modal.read .paper .body {
+   max-height: calc(82svh - 80px)
+  }
+  
+  .paper .x {
+   top: -18px;
+   right: -8px;
+   z-index: 5;
+   width: 36px;
+   height: 36px;
+   border-radius: 50%;
+   background: #fff;
+   box-shadow: 0 6px 14px rgba(79, 169, 232, .3);
+   font-size: 22px;
+   line-height: 1;
+   color: #12395C;
+   display: grid;
+   place-items: center;
+   padding: 0
+  }
+  
+  .modal .paper {
+   width: min(580px, 92vw);
+   max-height: 84svh;
+   overflow: auto;
+   padding: clamp(28px, 6vw, 54px);
+   border-radius: 28px;
+   display: block;
+   background: #fff;
+   border: 1px solid #cfe6f8;
+   box-shadow: 0 30px 80px rgba(79, 169, 232, .35)
+  }
+  
+  .paper .x {
+   top: 12px;
+   right: 20px;
+   width: auto;
+   height: auto;
+   background: none;
+   box-shadow: none;
+   border-radius: 0;
+   font-size: 28px;
+   color: #5E86A8;
+   display: block
+  }
+  
+  #plane {
+   transition: opacity .45s
+  }
+  
+  #plane.land {
+   opacity: 0
+  }
+  
+  .tapbadge {
+   display: none !important
+  }
+  
+  @keyframes pagein {
+   from {
+    opacity: 0
+   }
+  }
+  
+  body {
+   animation: pagein 1.2s ease
+  }
+  
+  .rv {
+   opacity: 0;
+   transform: translateY(44px) scale(.98);
+   transition: opacity 1.2s cubic-bezier(.16, 1, .3, 1), transform 1.2s cubic-bezier(.16, 1, .3, 1), filter 1.2s
+  }
+  
+  .copy .rv {
+   filter: blur(7px)
+  }
+  
+  .rv.in,
+  .copy .rv.in {
+   opacity: 1;
+   transform: none;
+   filter: none
+  }
+  
+  .card .pol img,
+  .fan .pol img {
+   filter: blur(12px) brightness(1.35) saturate(.3);
+   transition: filter 1.8s ease .35s
+  }
+  
+  .rv.in .pol img {
+   filter: none
+  }
+  
+  @keyframes bob {
+   50% {
+    translate: 0 -9px
+   }
+  }
+  
+  section:not(.hero) .pol {
+   animation: bob 6.5s ease-in-out infinite
+  }
+  
+  section:not(.hero):nth-of-type(even) .pol {
+   animation-duration: 7.5s;
+   animation-delay: -2.5s
+  }
+  
+  .fan .pol {
+   transition: transform .6s cubic-bezier(.2, .9, .2, 1), box-shadow .6s
+  }
+  
+  .pol {
+   transition: transform .7s cubic-bezier(.2, .9, .2, 1), box-shadow .7s
+  }
+  
+  .modal.show {
+   animation: fadeb .6s ease
+  }
+  
+  @keyframes fadeb {
+   from {
+    opacity: 0
+   }
+  }
+  
+  .modal.closing {
+   animation: none;
+   opacity: 0;
+   transition: opacity .35s ease
+  }
+  
+  .age,
+  .glow,
+  .cloud {
+   will-change: translate
+  }
+  
+  html.pre {
+   overflow: hidden
+  }
+  
+  .pre .fan .pol {
+   animation-play-state: paused
+  }
+  
+  .l3 {
+   position: relative;
+   width: min(520px, 90vw);
+   perspective: 1300px;
+   z-index: 2;
+   filter: drop-shadow(0 22px 34px rgba(79, 169, 232, .28))
+  }
+  
+  .l3 .sheet {
+   position: relative;
+   background: linear-gradient(180deg, #fff, #f4faff);
+   opacity: 0;
+   transform: scale(.1) rotate(-14deg) rotateX(40deg);
+   clip-path: polygon(0% 8%, 50% 29%, 100% 50%, 100% 50%, 64% 55%, 36% 52%, 22% 88%, 8% 50%);
+   transition: opacity .3s, transform 1.6s cubic-bezier(.22, 1.1, .3, 1), clip-path 1.6s cubic-bezier(.65, .05, .25, 1)
+  }
+  
+  .l3.show .sheet {
+   opacity: 1;
+   transform: none;
+   clip-path: polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)
+  }
+  
+  .l3 .cr {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   z-index: 3;
+   pointer-events: none;
+   opacity: .9
+  }
+  
+  .l3.show .cr {
+   animation: crease 2.6s ease .3s forwards
+  }
+  
+  @keyframes crease {
+   to {
+    opacity: .18
+   }
+  }
+  
+  .l3 .tx {
+   padding: 46px clamp(26px, 7vw, 46px) 34px
+  }
+  
+  .l3 .tx small {
+   display: block;
+   font-size: 11px;
+   letter-spacing: .26em;
+   color: #4FA9E8
+  }
+  
+  .l3 .tx h3 {
+   font-family: 'Cormorant Garamond', Georgia, serif;
+   font-weight: 400;
+   font-size: clamp(28px, 6vw, 38px);
+   line-height: 1.1;
+   color: #12395C;
+   margin: 10px 0 16px
+  }
+  
+  .l3 .tx p {
+   margin: 0 0 1em;
+   font: 20px/1.7 'Cormorant Garamond', Georgia, serif;
+   color: #4a6f8f
+  }
+  
+  .l3 .tx>* {
+   opacity: 0;
+   transform: translateY(14px);
+   transition: opacity .9s ease var(--d, 0s), transform .9s cubic-bezier(.16, 1, .3, 1) var(--d, 0s)
+  }
+  
+  .l3.txt .tx>* {
+   opacity: 1;
+   transform: none
+  }
+  
+  #loader {
+   position: fixed;
+   inset: 0;
+   z-index: 300
+  }
+  
+  #loader .lp {
+   position: absolute;
+   left: 0;
+   right: 0;
+   height: 50.3%;
+   overflow: hidden;
+   transition: transform 1.25s cubic-bezier(.77, 0, .18, 1)
+  }
+  
+  #loader .t {
+   top: 0;
+   background: linear-gradient(180deg, #d3ebfb, #fff)
+  }
+  
+  #loader .b {
+   bottom: 0;
+   background: linear-gradient(180deg, #fff, #e2f1fc)
+  }
+  
+  #loader.open .t {
+   transform: translateY(-101%)
+  }
+  
+  #loader.open .b {
+   transform: translateY(101%)
+  }
+  
+  #loader .lc {
+   position: absolute;
+   inset: 0;
+   z-index: 3;
+   transition: opacity .45s
+  }
+  
+  #loader.open .lc {
+   opacity: 0
+  }
+  
+  .ltrail {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   overflow: visible
+  }
+  
+  .lplane {
+   position: absolute;
+   left: 0;
+   top: 0;
+   width: 76px;
+   filter: drop-shadow(0 12px 12px rgba(79, 169, 232, .35));
+   will-change: transform
+  }
+  
+  .lplane svg {
+   width: 100%;
+   display: block;
+   overflow: visible
+  }
+  
+  .lbar {
+   position: absolute;
+   left: 50%;
+   bottom: calc(8vh + env(safe-area-inset-bottom, 0px));
+   width: 120px;
+   height: 2px;
+   margin-left: -60px;
+   background: rgba(79, 169, 232, .18);
+   border-radius: 2px;
+   overflow: hidden
+  }
+  
+  .lbar i {
+   display: block;
+   height: 100%;
+   width: 0;
+   background: linear-gradient(90deg, #8ccdf5, #4FA9E8)
+  }
+  
+  html.plh {
+   overflow: hidden
+  }
+  
+  .plh #plane {
+   opacity: 0
+  }
+  
+  .hand #plane {
+   transition: none !important
+  }
+  
+  #loader {
+   transition: opacity 1.3s ease
+  }
+  
+  #loader.open {
+   opacity: 0;
+   pointer-events: none
+  }
+  
+  #loader.open .t,
+  #loader.open .b {
+   transform: none
+  }
+  
+  #loader.open .lc {
+   opacity: 1
+  }
+  
+  .lplane {
+   position: fixed !important;
+   z-index: 301;
+   width: min(70vw, 270px);
+   left: 0;
+   top: 0
+  }
+  
+  .l3 {
+   filter: none;
+   height: var(--h, 420px);
+   perspective: 1700px
+  }
+  
+  .l3 .book {
+   position: relative;
+   height: 100%;
+   transform-style: preserve-3d;
+   opacity: 0;
+   transform: scale(.16) rotateX(24deg) rotateZ(-12deg);
+   transition: opacity .5s ease, transform 2.1s cubic-bezier(.2, .9, .2, 1)
+  }
+  
+  .l3.show .book {
+   opacity: 1;
+   transform: none
+  }
+  
+  .l3 .hf {
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   width: 50%;
+   transform-style: preserve-3d;
+   transition: transform 1.7s cubic-bezier(.3, .85, .25, 1.08) .45s
+  }
+  
+  .l3 .hl {
+   left: 0;
+   transform-origin: 100% 50%;
+   transform: rotateY(80deg)
+  }
+  
+  .l3 .hr {
+   right: 0;
+   transform-origin: 0 50%;
+   transform: rotateY(-80deg)
+  }
+  
+  .l3.show .hf {
+   transform: none
+  }
+  
+  .l3 .fc {
+   position: absolute;
+   inset: 0;
+   overflow: hidden;
+   background: linear-gradient(180deg, #fff, #f3f9ff);
+   box-shadow: 0 24px 50px rgba(79, 169, 232, .26)
+  }
+  
+  .l3 .hl .fc {
+   border-radius: 16px 0 0 16px
+  }
+  
+  .l3 .hr .fc {
+   border-radius: 0 16px 16px 0
+  }
+  
+  .l3 .fc:before {
+   content: "";
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   width: 30%;
+   background: linear-gradient(90deg, rgba(79, 169, 232, .5), rgba(79, 169, 232, 0));
+   z-index: 2;
+   pointer-events: none;
+   transition: opacity 1.6s ease .5s
+  }
+  
+  .l3 .hl .fc:before {
+   right: 0;
+   transform: scaleX(-1)
+  }
+  
+  .l3 .hr .fc:before {
+   left: 0
+  }
+  
+  .l3.show .fc:before {
+   opacity: 0
+  }
+  
+  .l3 .fc:after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: rgba(18, 57, 92, .34);
+   pointer-events: none;
+   z-index: 3;
+   transition: opacity 1.5s ease .45s
+  }
+  
+  .l3.show .fc:after {
+   opacity: 0
+  }
+  
+  .l3 .hr .fc {
+   border-left: 1px solid rgba(79, 169, 232, .16)
+  }
+  
+  footer{
+   height: 50px;
+  }
+  .l3 .tx {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: var(--w, 520px);
+   box-sizing: border-box
+  }
+  
+  .l3 .hr .tx {
+   left: calc(var(--w, 520px)/-2)
+  }
+  
+  .l3 .ring {
+   position: absolute;
+   left: 50%;
+   top: 50%;
+   width: 46px;
+   height: 46px;
+   margin: -23px;
+   border-radius: 50%;
+   border: 2px solid #A9D8F5;
+   opacity: 0;
+   pointer-events: none
+  }
+  
+  .l3.show .ring {
+   animation: ringp 1.5s ease-out
+  }
+  
+  @keyframes ringp {
+   0% {
+    opacity: .9;
+    transform: scale(.4)
+   }
+   
+   100% {
+    opacity: 0;
+    transform: scale(9)
+   }
+  }
+  
+  .l3 .fc {
+   box-shadow: none
+  }
+  
+  .l3 .book:before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   border-radius: 16px;
+   box-shadow: 0 26px 54px rgba(79, 169, 232, .28);
+   opacity: 0;
+   transition: opacity .9s ease .5s
+  }
+  
+  .l3.show .book:before {
+   opacity: 1
+  }
+  
+  .l3 .fc:after {
+   background: rgba(110, 165, 215, .26)
+  }
+  
+  .l3 .hl {
+   transform: rotateY(68deg)
+  }
+  
+  .l3 .hr {
+   transform: rotateY(-68deg)
+  }
+  
+  .l3.show .hl,
+  .l3.show .hr {
+   transform: none
+  }
+  
+  .l3 .book,
+  .l3 .hf {
+   display: none
+  }
+  
+  .l3 .pl3d {
+   position: absolute;
+   inset: 0;
+   transform-style: preserve-3d;
+   opacity: 0;
+   transform: scale(.12) rotateX(70deg);
+   transition: transform 1.3s cubic-bezier(.3, .85, .25, 1), opacity .5s ease
+  }
+  
+  .l3.show .pl3d {
+   opacity: 1
+  }
+  
+  .l3.show.s0 .pl3d {
+   transform: rotateX(58deg) rotateZ(-6deg) scale(.72)
+  }
+  
+  .l3.show.s1 .pl3d {
+   transform: rotateX(38deg) rotateZ(-3deg) scale(.84)
+  }
+  
+  .l3.show.s2 .pl3d {
+   transform: rotateX(18deg) scale(.93)
+  }
+  
+  .l3.show.s3 .pl3d {
+   transform: none
+  }
+  
+  .l3.show:not(.done) .pl3d {
+   animation: bob2 4.6s ease-in-out infinite
+  }
+  
+  @keyframes bob2 {
+   50% {
+    translate: 0 -9px
+   }
+  }
+  
+  .l3.show:not(.done) {
+   cursor: pointer
+  }
+  
+  .l3 .nd {
+   position: absolute;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+   transform-style: preserve-3d;
+   transition: transform 1.25s cubic-bezier(.45, .05, .2, 1)
+  }
+  
+  .l3 .nd svg {
+   position: absolute;
+   left: 0;
+   top: 0;
+   overflow: visible;
+   pointer-events: none
+  }
+  
+  .l3 .nd polygon {
+   fill: #fff;
+   stroke: rgba(79, 169, 232, .38);
+   stroke-width: 1;
+   stroke-linejoin: round;
+   transition: stroke-opacity 1s
+  }
+  
+  .l3 .nd polygon.d1 {
+   fill: #f1f8fe
+  }
+  
+  .l3 .nd polygon.d2 {
+   fill: #e5f2fc
+  }
+  
+  .l3.done .nd polygon {
+   stroke-opacity: .35
+  }
+  
+  .l3 .under {
+   position: absolute;
+   inset: 0;
+   border-radius: 3px;
+   box-shadow: 0 26px 54px rgba(79, 169, 232, .3);
+   opacity: 0;
+   transition: opacity 1s ease .3s
+  }
+  
+  .l3.done .under {
+   opacity: 1
+  }
+  
+  .l3 .stx {
+   position: absolute;
+   inset: 0;
+   transform: translateZ(4px);
+   pointer-events: none
+  }
+  
+  .l3 .hint {
+   position: absolute;
+   left: 50%;
+   bottom: -58px;
+   transform: translateX(-50%);
+   font-size: 11px;
+   letter-spacing: .32em;
+   text-transform: uppercase;
+   color: #4FA9E8;
+   opacity: 0;
+   transition: opacity .8s;
+   pointer-events: none;
+   white-space: nowrap
+  }
+  
+  .l3.hint .hint {
+   opacity: 1;
+   animation: hp 2.2s ease-in-out infinite
+  }
+  
+  @keyframes hp {
+   50% {
+    opacity: .4
+   }
+  }
+  
+  .l3 .tx {
+   padding: 46px clamp(26px, 7vw, 46px) 34px
+  }
+ </style>
+</head>
+
+<body>
+ <div class="dots" id="dots"></div>
+ <div id="loader">
+  <div class="lp t">
+   <div class="cloud" style="width:200px;height:46px;left:8%;top:30%"></div>
+   <div class="cloud" style="width:260px;height:56px;right:6%;top:62%;animation-delay:-5s"></div>
+  </div>
+  <div class="lp b">
+   <div class="cloud" style="width:240px;height:52px;left:10%;top:40%;animation-delay:-3s"></div>
+   <div class="cloud" style="width:180px;height:42px;right:12%;top:15%"></div>
+  </div>
+  <div class="lc"><svg class="ltrail">
+    <path fill="none" stroke="#4FA9E8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 11" opacity=".7" />
+   </svg>
+   <div class="lplane"><svg viewBox="0 0 120 70" aria-hidden="true">
+     <path d="M116 30 6 4l38 28z" fill="#fff" stroke="#A9D8F5" stroke-width="1.5" stroke-linejoin="round" />
+     <path d="M116 30 44 32 10 58z" fill="#EAF6FE" stroke="#A9D8F5" stroke-width="1.5" stroke-linejoin="round" />
+     <path d="M116 30 44 32 34 66z" fill="#4FA9E8" stroke="#4FA9E8" stroke-width="1.5" stroke-linejoin="round" />
+    </svg></div>
+   <div class="lbar"><i></i></div>
+  </div>
+ </div>
+ <div id="wrap">
+  <svg id="path">
+   <path id="trail" fill="none" stroke="#4FA9E8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 12" opacity=".6" />
+  </svg>
+  <div id="plane" aria-hidden="true"><svg viewBox="0 0 120 70">
+    <g id="pl">
+     <path d="M116 30 6 4l38 28z" fill="#fff" stroke="#A9D8F5" stroke-width="1.4" stroke-linejoin="round" />
+     <path d="M116 30 44 32 10 58z" fill="#EAF6FE" stroke="#A9D8F5" stroke-width="1.4" stroke-linejoin="round" />
+     <path d="M116 30 44 32 34 66z" fill="#4FA9E8" stroke="#4FA9E8" stroke-width="1.4" stroke-linejoin="round" />
+     <path d="M44 32 6 4" stroke="#A9D8F5" stroke-width="1" />
+    </g>
+   </svg></div>
+  <section class="hero" id="s0">
+   <div class="glow" style="width:600px;height:600px;left:50%;top:30%;margin-left:-300px"></div>
+   <div class="glow sun" style="width:340px;height:340px;right:-80px;top:8%"></div>
+   <div class="cloud" style="width:200px;height:46px;left:4%;top:14%"></div>
+   <div class="cloud" style="width:260px;height:56px;right:3%;top:76%;animation-delay:-4s"></div>
+   <div class="copy">
+    <h1 class="rv">To you<br>To all of you</h1>
+    <p class="rv"></p>
+   </div>
+   <div class="fan rv">
+    <figure class="pol" style="--r:-9deg;--y:24px;--i:0"><img data-copy="s1" alt="age 4">
+     <figcaption></figcaption>
+    </figure>
+    <figure class="pol" style="--r:-4.5deg;--y:8px;--i:1"><img data-copy="s2" alt="age 8">
+     <figcaption></figcaption>
+    </figure>
+    <figure class="pol" style="--r:0deg;--y:0px;--i:2"><img data-copy="s3" alt="age 14">
+     <figcaption></figcaption>
+    </figure>
+    <figure class="pol" style="--r:4.5deg;--y:8px;--i:3"><img data-copy="s4" alt="age 17">
+     <figcaption></figcaption>
+    </figure>
+    <figure class="pol" style="--r:9deg;--y:24px;--i:4"><img data-copy="s5" alt="age 20">
+     <figcaption></figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="s1">
+   <div class="glow" style="width:480px;height:480px;right:-140px;top:-60px"></div>
+   <div class="copy"><span class="eyebrow rv">One Msg</span>
+    <div class="age rv">2023</div>
+    <h2 class="rv">You were ocean of excitement and<br>I was afraid of water</h2>
+    <p class="rv">Take me back to the night we met</p>
+   </div>
+   <div class="card rv">
+    <figure class="pol" data-l="0" tabindex="0" role="button" aria-label="Photo" style="--r:-3deg"><img src="images/1.jpg" alt="Age 04">
+     <figcaption>2023</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="s2">
+   <div class="glow" style="width:480px;height:480px;left:-140px;top:-60px"></div>
+   <div class="copy"><span class="eyebrow rv">One Dream</span>
+    <div class="age rv">2024</div>
+    <h2 class="rv">I thought that I was dreamin <br>when you said you love me too</h2>
+    <p class="rv">Every time i close my eyes all i see is you</p>
+   </div>
+   <div class="card rv">
+    <figure class="pol" data-l="1" tabindex="0" role="button" aria-label="Photo" style="--r:3deg"><img src="images/2.jpg" alt="Age 08">
+     <figcaption>2024</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="s3">
+   <div class="glow" style="width:480px;height:480px;right:-140px;top:-60px"></div>
+   <div class="copy"><span class="eyebrow rv">5th stage of love</span>
+    <div class="age rv">2025</div>
+    <h2 class="rv">If you could see my thoughts<br>you would see you face</h2>
+    <p class="rv">If I had to choose again I would still choose you</p>
+   </div>
+   <div class="card rv">
+    <figure class="pol" data-l="2" tabindex="0" role="button" aria-label="Photo" style="--r:-3deg"><img src="images/3.jpg" alt="Age 14">
+     <figcaption>2025</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="s4">
+   <div class="glow" style="width:480px;height:480px;left:-140px;top:-60px"></div>
+   <div class="copy"><span class="eyebrow rv">New Life</span>
+    <div class="age rv">2026</div>
+    <h2 class="rv">She could almost<br>see the world ahead.</h2>
+    <p class="rv">In grey, standing at the edge of something new.</p>
+   </div>
+   <div class="card rv">
+    <figure class="pol" data-l="3" tabindex="0" role="button" aria-label="Photo" style="--r:3deg"><img src="images/4.jpg" alt="Age 17">
+     <figcaption>2026</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="s5">
+   <div class="glow" style="width:480px;height:480px;right:-140px;top:-60px"></div>
+   <div class="copy"><span class="eyebrow rv">The Present</span>
+    <div class="age rv">20</div>
+    <h2 class="rv">She learned to smile.<br>Now she must feel.</h2>
+    <p class="rv">The black chapter.</p>
+   </div>
+   <div class="card rv">
+    <figure class="pol" data-l="4" tabindex="0" role="button" aria-label="Photo" style="--r:-3deg"><img src="images/5.jpg" alt="Age 20">
+     <figcaption>2027</figcaption>
+    </figure>
+   </div>
+  </section>
+  
+  <section id="final">
+   <div class="glow" style="width:520px;height:520px;left:50%;top:20%;margin-left:-260px"></div>
+   <div class="l3" id="l3" tabindex="0" aria-label="Tap to unfold the letter"><i class="ring"></i>
+    <div class="pl3d"></div>
+    <div class="hint">Tap to unfold</div>
+   </div>
+  </section>
+ </div>
+ <div class="modal" id="modal">
+  <div class="env" aria-hidden="true">
+   <div class="back"></div>
+   <div class="sheet"></div>
+   <div class="front"></div>
+   <div class="flap"></div><svg class="plane" viewBox="0 0 120 70" aria-hidden="true">
+    <path d="M116 30 6 4l38 28z" fill="#fff" stroke="#A9D8F5" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M116 30 44 32 10 58z" fill="#EAF6FE" stroke="#A9D8F5" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M116 30 44 32 34 66z" fill="#4FA9E8" stroke="#4FA9E8" stroke-width="1.6" stroke-linejoin="round" />
+   </svg>
+   <div class="seal"></div>
+  </div>
+  <article class="paper"><button class="x" aria-label="Close">×</button><small></small>
+   <h3></h3>
+   <div class="lt"></div>
+  </article>
+ </div>
+ <footer>
+  
+ </footer>
+ <script>
+
+const CH = [
+  {
+    age: "2023",
+    label: "THE BEGINNING",
+    name: "The Message That Changed Everything",
+    title: "One message.\nAn entirely different life.",
+    desc: "A year that took almost everything away, until one December message changed the direction of an entire life. A month of conversations, understanding, and finding someone who made everything feel right again.",
+    letter: `2023… (⁠ ⁠ꈍ⁠ᴗ⁠ꈍ⁠)
+
+The year that took so much away from me. Jitni buri meri zindagi ho sakti thi, shayad usse bhi zyada buri ho gayi thi. Aisa lagta tha jaise sab kuch ek saath khatam ho raha ho. But then, at the very end of that year, you came into my life, and somehow, you changed everything.
+
+That one month, December 2023, was better than the entire year that had passed. And the most beautiful thing is that we didn't even need to make progress or achieve anything during that time. It was just us, talking, understanding each other, being there for each other, while so much was happening around us. Maybe that's what made that month so unique and so close to my heart.
+
+I don't know how many times I've written about that one month, but every single time, I somehow find something new to say. Every time I think about it, one thought always comes to my mind: what if you hadn't messaged me that day? What would have happened to us? What would my life have looked like?
+
+All the incidents that happened in your life would probably still have happened, because they were a part of your journey. But mine? My entire life could have been different. Maybe I would have graduated, but what after that? Maybe I would have been doing something, going through life somehow, but would I have been happy with where I was? I honestly don't know.
+
+All I know is that I am doing so much better today because you are beside me. You have changed the way I look at life, the way I deal with things, and even the way I imagine my future.
+
+And when I say that you're a part of my life, I don't think that really explains it. You're not just a part of my life; you're the life within my life. You're the reason so many things feel right now.
+
+Bas tu saath hoti hn na, toh lagta hn sab theek ho jayega. Meri zindagi mein jo bhi achha hn, usmein kahin na kahin nhi her jegha tu hn. And I don't think I'll ever be able to explain how greaaattttfulll I am that time. Out of all the possibilities, that day you chose to message me.
+
+December 2023 will always be special to me, not just because of what happened that month, but because it gave me you. And honestly, mujhe uss ek mahine se zyada uss ek message ke liye gratitude (the feeling of being grateful or of wanting to give your thanks to somebody (maybe terko na pta ho)) hn, jisne meri poori zindagi badal di.
+
+So as today and every let's talk about 2023.
+
+I love you <3000.
+<⁠(⁠￣⁠︶⁠￣⁠)⁠>`
+  },
+  {
+    age: "2024",
+    label: "PEAK OF US",
+    name: "Our Golden Year",
+    title: "A year every couple\ndreams of having.",
+    desc: "Six AM conversations, an unforgettable proposal, seven hours of convincing, first gifts, handwritten notes, secret conversations, and a thousand little memories. A year that felt like the peak of love.",
+    letter: `2024....... (⁠ꈍ⁠ᴗ⁠ꈍ⁠)
+
+A year every couple dreams of having. Like, agar koi mujhse puche ki a peak year of love kaisa hota hn, toh I'd tell them about 2024. Iss saal mein sab kuch tha, and I genuinely think this was the peak of love for us.
+
+Starting with January, jab humari dosti aur acchi hone lagi, hum ek dusre ko aur better samajhne lage, ek dusre ke baare mein chhoti se chhoti cheez pata hone lagi. Slowly, we were becoming a bigger part of each other's lives.
+
+Then came February, jab itni acchi dosti hone ke baad humari kuch harkaton ki wajah se ignoring game shuru ho gaya. ^⁠_⁠_⁠_⁠_⁠_⁠_⁠_⁠_⁠_⁠^ That one week of ignoring you was something else. Maine tujhe kam se kam 100 baar toh yaad kiya hoga, 1-2 baar message bhi type kiye, but fir delete kar diye. T___T
+
+And then came your birthday, jab maine tere liye apna first song likha tha. Maine socha tha ki tujhe birthday par surprise karunga, but tune mera pura plan kharab kar diya aur mujhe pehle hi message kar diya. But isme bhi meri hi jeet hui because tune mujhe first message kiya tha. (⁠≧⁠▽⁠≦⁠)
+
+Fir shuru hui humari 6 AM morning talks, Snapchat wali conversations jisme tu mujhe Snapchat sikhati thi, and then came that moment jab maine finally tujhe propose kiya tha. (⁠ꈍ⁠ᴗ⁠ꈍ⁠)
+
+Mujhe abhi bhi yaad hn mera woh bekar phone jo 0% battery hone ke baad bhi chal raha tha, jaise usse bhi pata tha ki hume abhi aur baat karni hn. And then came 23rd February, jab maine tujhe call karke samjhaya tha ki I really love you. Tujhe manane mein pure 7 ghante laga diye the maine. Kher, ab tujhe shayad woh sab fake lagta ho, but mere liye woh din meri zindagi ke sabse acche dinon mein se ek tha. I wish main uss din ko ek baar fir se jee pata.
+
+Fir roj ki humari baatein, ek dusre ke saath time spend karna, summer vacations, aur tera chup-chup kar mujhse baat karna. Honestly, woh sab kitna cute tha. Fir aaya mera birthday, jab tune mera pura look change karwa diya, literally mera glow-up karwa diya. And then came my first gift from you, which wasn't just my first gift from you but probably the best gift I've received in my entire life.
+
+Tera handprint, 365 days ke daily notes, woh bracelet jo tune khud apne haathon se mere liye banaya tha, aur woh keychain jise main abhi tak apni bike mein nahi laga paya. (⁠≧⁠▽⁠≦⁠) Ye sab cheezein maine aaj tak sambhal kar rakhi hn and I promise hamesha sambhal kar rakhunga. Because mere liye ye sirf gifts nahi hn, ye humari memories hn, aur in sab mein tera pyaar hn.
+
+And then finally, saal ke end mein maine bhi tujhe apne first gifts diye, apna mug, jhumke aur 2 chocolates. Dena toh mujhe aur bhi bahut kuch tha, but tere liye ek grand gift 2025 mein plan kar raha tha, toh thoda adjust karna pada. T___T
+
+And that's how 2024 became the bestest year of my life. Iss ek saal mein woh sab tha jo main kabhi imagine karta tha. Dosti thi, pyaar tha, thodi fights thi, ek dusre ko miss karna tha, secret conversations thi, firsts the, surprises the, gifts the aur itni saari memories thi ki shayad unhe likhne ke liye bhi ek alag saal chahiye.
+
+Humara 1,000 pictures ka goal toh complete nahi hua (⁠｡⁠ŏ⁠﹏⁠ŏ⁠), but koi baat nahi, humare paas usse bhi zyada beautiful memories hn.
+
+I don't know ki future mein kabhi 2024 jaisa saal dobara aayega ya nahi, but I know ki main chahe kitne bhi saal aage chala jaun, kabhi na kabhi mera mann zaroor karega ki main wapas uss saal mein jaun aur woh saare moments tere saath dobara jee sakun.
+
+I love you <3000
+
+And just like I was there with you throughout 2024, I want to be there in every year that comes after it. Teri har happiness mein, har difficult phase mein, har achievement mein, har silly fight mein aur har naye beginning mein.
+
+I don't just want to be a part of your memories, I want to be the person jiske saath tu apni aane wali 40 saal ki saari memories banaye. ⊂⁠(⁠◉⁠‿⁠◉⁠)⁠つ
+
+2024 was our year, and I hope ki aane wala har saal humara hi ho. (⁠ꈍ⁠ᴗ⁠ꈍ⁠)`
+  },
+  {
+    age: "2025",
+    label: "THROUGH HEAVEN",
+    name: "Heaven and Hell",
+    title: "Six months of heaven.\nSix months of hell.",
+    desc: "A year of unforgettable birthdays, the first engagement ring, 19 chocolates, handmade necklaces, beautiful surprises, and memories worth keeping. Even through the hardest months, love remained.",
+    letter: `2025.........<⁠(⁠￣⁠︶⁠￣⁠)⁠>
+
+This year had everything that could make a year the best or the worst, but still, I would say that this was my best year because I had you. I made so many memories with you, and almost every moment was hilarious in its own way. 😂
+
+The happy moments were the happiest moments of my life, and the sad moments were the saddest. Every emotion, every existence of anxiety, every little thing was at its peak. And for now, I'm not going to write about all the mistakes we made this year because happy moments deserve to remain happy.
+
+And now, talking about happy moments reminds me of your birthday. That was literally a festival for me that year. You know how I had been planning for it for months, and the result was even better than I could have expected.
+
+I gave you our first engagement ring, that new silver ring that no one could even figure out was an engagement ring. 😂 And that dhaniya 😂, the 19 chocolates, that bubbly Dairy Milk, those jhumkas, the manga, the necklaces I made with my own hands for you, and those gift decoration. The decoration was so good, wasn't it?
+
+Those moments were so beautiful that even my otherwise boring life started feeling beautiful to me. I tried so hard to make your birthday special because somewhere in my mind, I thought that this year might be our last year together.
+
+And guess what? It could have been, but we're still together.
+
+2025 was far, far better for me until June because it was only about us. The us who cared about nothing but each other. The us where you were happy, and I was the happiest because you were happy. That's how a year could pass so beautifully.
+
+But the last six months of the year were so terrible that I can't even imagine going through them again. Still, I want you to always remember the happy things, the happy you, and the happy me because of you. That's how life works.
+
+But also, never forget what we did and what we shouldn't have done but still ended up doing.
+
+I tried to use every possible word that could make this year sound happy, and I guess I did. The first six months were heaven for me, and the last six were hell.
+
+But you made my life heaven again. That's who you are, and that's what we are.
+
+I'm not going to thank you because thank you is such a short phrase, and I still think it's almost worthless when it comes to expressing what you deserve. You deserve everything, but I have never become the person who could give you everything you deserve. Maybe that's why half of this year went the way it did.
+
+But even after everything that happened, I'm still happy that I'm in love with you.
+
+And I hope you never forget that.
+
+I love you <3000
+
+I'm always here for you.
+
+Sayonara <3`
+  },
+  {
+    age: "2026",
+    label: "THE DOOR",
+    name: "A Year Full of Doors",
+    title: "Some doors opened.\nSome tested us.",
+    desc: "Freedom, expectations, maturity, and happiness. A year of six-hour calls, birthday gifts, graduation, hostel memories, difficult days, and learning that love sometimes means wishing you could be there.",
+    letter: `2026....... ⊂⁠(⁠(⁠・⁠▽⁠・⁠)⁠)⁠⊃
+
+This year was full of doors. The door of freedom for you, the door of expectations for us, the door of maturity, and the door of happiness.
+
+Like every year we've spent together, this year started beautifully. Every minute of every day felt like heaven. And what a New Year's Day it was! Complete happiness, quality time, and a six-hour-long call. You even had your Maggi le mazza that day, so we just knew this year was going to be ours. 😂
+
+As time passed, your birthday arrived, and I was unemployed at that time. It was really difficult for me to give you a gift that would make you feel as special as you deserved. After all, I had set your expectations so high with last year's gift that I couldn't bring myself to give you something small. So, as we know, we celebrated your birthday through a video call, and I gave you a few little gifts. That was all I could manage at the time. But that one jhumka from all those gifts was really close to my heart because I visited so many stores just to find the perfect one for you.
+
+And just like that, time flew by like water, so quickly that we barely noticed it passing. This year, you completed your bachelor's degree and had your farewell. That farewell officially marked the end of your teenage years. You technically still had one year left, but somehow, it already felt like the end. And that's how you started your hostel life at RK University, Rajkot.
+
+The beginning of your hostel life was actually really good, and we made so many beautiful memories together. All the nights, mornings, evenings, every minute, every hour, and every second, we had each other. And those cough-cough days! 😁 I still remember how badly you wanted me to come there and study with you for a year. I wish I could have entered your world and stayed there with you, but unfortunately, I couldn't. 🥲
+
+As we all know, the universe can't see someone being too happy, so it adds a few ups and downs to bring things into balance. But what happened this time wasn't just a little imbalance. It made your days so difficult that nobody could have imagined it. Still, you were so strong. You handled everything so well in front of everyone, but I know how difficult it became for you when you were alone in your hostel.
+
+And the saddest part is that I couldn't help you when you needed me the most. I couldn't be there to comfort you, hold your hand, or make things a little easier. And slowly, you started feeling like I didn't care about you anymore, like I didn't love you the way I used to. But I wish I could make you see how much I love you and how deeply I care about you. You are my everything, my one and only. Nothing has changed in the way I feel about you, even if sometimes I fail to express it properly.
+
+And now, here we are, planning to meet! I just hope and pray that everything goes exactly as we've planned. No more unexpected plot twists, please. We've had enough of those this year. 😂🥱
+
+I love you <3000.
+
+I miss you, bakka.`
+  },
+  {
+    age: "2027",
+    label: "UNLOCKED",
+    name: "The Year We Finally Meet",
+    title: "Three days together.\nA lifetime to remember.",
+    desc: "Not a year about becoming a billionaire or achieving something huge. Just a year about finally meeting, celebrating birthdays together, and turning three years of dreams into three unforgettable days.",
+    letter: `2027........^⁠_⁠_⁠_⁠_⁠_⁠_⁠_⁠_⁠_⁠^
+
+2027, I'm kind of afraid to face you, but at the same time, I have this feeling that this year is going to be mine. Not because I'm going to become some billionaire or achieve something insanely huge, but because I might finally get to meet you. And honestly, that's more than I could ever ask for or imagine right now.
+
+I hope we meet exactly the way we've imagined. I hope we get to stay with each other and make beautiful memories together. I hope we have the greatest days, the happiest hours, the sweetest minutes, the loveliest seconds, and even the most precious milliseconds. Because when it's about you, even the smallest moments mean everything to me.
+
+I don't even know why I'm writing a letter for 2027, but I guess I just have so much hope for this year. I really, really want to see you this February. I want to celebrate your birthday with you, and even my fake birthday with you. 😂 I want to enjoy all three years of our relationship in those three days we're finally going to spend together. I want to experience all those little things we've talked about, dreamed about, and waited so long for.
+
+Maybe three days won't be enough to make up for all the time we've spent apart, but I know those three days will mean more to me than I could ever put into words.
+
+I just hope and pray to God that everything goes exactly as I've planned. No unexpected problems, no disappointments, just you and me, together, finally making our dreams come true.
+
+2027, please be kind to us. We've waited long enough.
+
+I love you so so so much bakkkuuu`
+  }
+];
+  const secs = [...document.querySelectorAll('section')],
+   wrap = document.getElementById('wrap'),
+   plane = document.getElementById('plane'),
+   pl = document.getElementById('pl'),
+   trail = document.getElementById('trail'),
+   dots = document.getElementById('dots');
+  secs.forEach((s, i) => { const b = document.createElement('button');
+   b.setAttribute('aria-label', 'Section ' + (i + 1));
+   b.onclick = () => s.scrollIntoView({ behavior: 'smooth' });
+   dots.appendChild(b) });
+  const X = (y, W) => { const t = y / innerHeight; return W * (.5 + .36 * Math.sin(t * 2.1 + .6) * Math.cos(t * .45)) };
+  let pts = [],
+   ang = 0;
+  
+  function build() { const W = wrap.clientWidth,
+    H = wrap.scrollHeight;
+   pts = []; for (let y = 0; y <= H; y += 24) pts.push([X(y, W), y]) }
+  
+  function upd() {
+   const sy = scrollY,
+    vh = innerHeight,
+    W = wrap.clientWidth,
+    H = wrap.scrollHeight;
+   const mid = sy + vh * .5,
+    py = Math.min(mid, TY),
+    f = Math.min(1, Math.max(0, 1 - (TY - mid) / 320));
+   const px = X(py, W) * (1 - f) + W * .5 * f,
+    dx = (X(py + 30, W) - X(py - 30, W)) * (1 - f);
+   const a = Math.atan2(33, dx) * 180 / Math.PI * (1 - f);
+   ang += (a - ang) * .18;
+   const ld = mid >= TY - 60;
+   if (ld !== landed && (ld || mid < TY - 160)) { landed = ld;
+    fin(ld) }
+   tg.x = px;
+   tg.y = py + Math.sin(sy / 90) * 5;
+   par();
+   pl.style.transformOrigin = '60px 35px';
+   pl.style.transform = `scaleY(${dx<0?-1:1})`;
+   const idx = Math.min(secs.length - 1, Math.floor((sy + vh * .5) / vh));
+   [...dots.children].forEach((d, i) => d.classList.toggle('on', i === idx));
+   
+   const L = Math.max(1, Math.floor(py / 24));
+   trail.setAttribute('d', pts.slice(Math.max(0, L - 70), L + 1).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1]).join(' '));
+  }
+  let r = 0;
+  addEventListener('scroll', () => { if (!r) { r = 1;
+    requestAnimationFrame(() => { upd();
+     r = 0 }) } }, { passive: true });
+  addEventListener('resize', () => { build();
+   upd() });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in');
+    io.unobserve(e.target) } }), { threshold: .15 });
+  window.startReveal = () => document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms';
+   io.observe(el) });
+  const m = document.getElementById('modal');
+  let T = [];
+  const at = (f, ms) => T.push(setTimeout(f, ms));
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const c = CH[b.dataset.l];
+   m.querySelector('small').textContent = 'A LETTER FROM AGE ' + c.age;
+   m.querySelector('h3').textContent = c.name;
+   m.querySelector('.lt').textContent = c.letter;
+   m.querySelector('.paper').scrollTop = 0;
+   document.body.style.overflow = 'hidden';
+   clearTimeout(CT);
+   m.className = 'modal show';
+   requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('open')));
+   at(() => m.classList.add('fly'), 400);
+   at(() => m.classList.add('bump'), 1550);
+   at(() => m.classList.add('flap'), 2050);
+   at(() => m.classList.add('out'), 2750);
+   at(() => m.classList.add('read'), 3600) });
+  document.querySelectorAll('.pol[data-l]').forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault();
+    f.click() } }));
+  const cl = () => { T.forEach(clearTimeout);
+   T = [];
+   m.classList.add('closing');
+   clearTimeout(CT);
+   CT = setTimeout(() => { m.className = 'modal';
+    document.body.style.overflow = '' }, 350) };
+  m.querySelector('.x').onclick = cl;
+  m.onclick = e => e.target === m && cl();
+  addEventListener('keydown', e => e.key === 'Escape' && cl());
+  document.querySelectorAll('img[data-copy]').forEach(i => { i.src = document.querySelector('#' + i.dataset.copy + ' img').src });
+  let CT;
+  const tg = { x: 0, y: 0 },
+   cu = { x: null, y: 0 };
+  (function tick() { if (cu.x === null) { cu.x = tg.x;
+    cu.y = tg.y } else { cu.x += (tg.x - cu.x) * .14;
+    cu.y += (tg.y - cu.y) * .14 } plane.style.transform = `translate(${cu.x}px,${cu.y}px) translate(-50%,-50%) rotate(${ang}deg)`;
+   requestAnimationFrame(tick) })();
+  const noMo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const pars = [...document.querySelectorAll('.glow,.cloud,.age')].map((e, i) => ({ e, s: e.closest('section') || e, k: e.classList.contains('age') ? .1 : .06 + (i % 4) * .03 }));
+  
+  function par() { if (noMo) return; const vh = innerHeight;
+   pars.forEach(o => { const r = o.s.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+    o.e.style.translate = '0 ' + (-(r.top + r.height / 2 - vh / 2) * o.k).toFixed(1) + 'px' }) }
+  let landed = false,
+   TY = 1e9,
+   ft = [];
+  const l3 = document.getElementById('l3');
+const FIN = '<small>A FINAL LETTER</small><h3>For every version of us</h3><p>Oiiiiiiiiii!</p><p>Bakkkuuuuuuuuu!</p><p>I made this origami paper plane website/webapp for you so that I can see a smile on your face whenever you read these letters from your past self. I hope you notice all the little things I\'ve noticed about you and realise just how much I\'ve loved you.</p><p>You know, you\'ve been everything to me throughout all these years we\'ve been together. I\'ve loved you every single day, a little more than yesterday. And I hope you never forget that.</p><p>But sometimes, if you ever feel like I\'m not treating you like my little princess, my kiddo, or my precious little baby, just curse the universe for it, okay? Because sometimes life gets so difficult that I might not be able to show my love the way I want to. But there will never be a day when I don\'t want to treat you like my little baby. That part of me will never change.</p><p>I love you from the bottom of my heart, bakka. More than I could ever put into words.</p><p>Muah muah on your forehead.<br>Muahhhhh muahhhhh! 😚</p><p>I love you &lt;3000.<br>I love you.<br>I love all of you.</p><p>🫂</p>';  let stage = 0,
+   busy = false,
+   NODES = [];
+  const OM = 64;
+  
+  function lay() {
+   const w = l3.clientWidth;
+   l3.style.setProperty('--w', w + 'px');
+   const pr = document.createElement('div');
+   pr.className = 'tx';
+   pr.style.visibility = 'hidden';
+   pr.innerHTML = FIN;
+   l3.appendChild(pr);
+   const th = pr.offsetHeight;
+   pr.remove();
+   const h = Math.ceil(Math.max(1.25 * w, th)),
+    R = h / w;
+   l3.style.setProperty('--h', h + 'px');
+   const root = l3.querySelector('.pl3d');
+   root.innerHTML = '<div class="under"></div>';
+   NODES = [];
+   const k = 1.2071;
+   [0, 1].forEach(M => {
+    const mx = u => M ? 1 - u : u,
+     sx = M ? -1 : 1;
+    const cen = po => [po.reduce((a, q) => a + mx(q[0]), 0) / po.length * w, po.reduce((a, q) => a + q[1], 0) / po.length * w];
+    const mk = (par, o) => {
+     const el = document.createElement('div');
+     el.className = 'nd';
+     if (o.poly) el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polygon class="d${o.d||0}" points="${o.poly.map(q=>(mx(q[0])*w).toFixed(1)+','+(q[1]*w).toFixed(1)).join(' ')}"/></svg>`;
+     if (o.key) {
+      const ox = mx(.5) * w,
+       dl = Math.hypot(o.dir[0], o.dir[1]),
+       dx = o.dir[0] * sx / dl,
+       dy = o.dir[1] / dl,
+       q = o.q || cen(o.poly);
+      const s = (dx * q[1] - dy * (q[0] - ox)) > 0 ? 1 : -1;
+      el.style.transformOrigin = ox + 'px 0px';
+      NODES.push({ el, dx, dy, s, key: o.key, z: o.z || 0 })
+     }
+     par.appendChild(el);
+     return el
+    };
+    const K = mk(root, { key: 'K', dir: [0, 1], q: [(M ? .75 : .25) * w, .6 * w] });
+    mk(K, { poly: [
+      [.5, 0],
+      [.5, R],
+      [0, R],
+      [0, k]
+     ], d: 0 });
+    const Bn = mk(K, { key: 'B', dir: [-.3827, .9239], poly: [
+      [.5, 0],
+      [0, .5],
+      [0, k]
+     ], d: 1, z: 1.4 });
+    mk(Bn, { key: 'A', dir: [-.7071, .7071], poly: [
+      [.5, 0],
+      [0, .5],
+      [0, .2071]
+     ], d: 2, z: .7 });
+    mk(K, { key: 'A', dir: [-.7071, .7071], poly: [
+      [0, 0],
+      [.5, 0],
+      [0, .2071]
+     ], d: 1, z: .7 });
+   });
+   root.insertAdjacentHTML('beforeend', '<div class="stx"><div class="tx"></div></div>');
+   const x = root.querySelector('.stx .tx');
+   x.innerHTML = FIN;
+   [...x.children].forEach((c, i) => c.style.setProperty('--d', (.12 * i + .05) + 's'));
+   apply();
+   TY = l3.getBoundingClientRect().top + scrollY + h / 2;
+   build()
+  }
+  
+  function apply() {
+   NODES.forEach(n => {
+    let a = 0;
+    if (n.key === 'K') a = stage === 0 ? OM : 0;
+    else if (n.key === 'B') a = stage < 2 ? 180 : 0;
+    else a = stage < 3 ? 180 : 0;
+    n.el.style.transform = `rotate3d(${n.dx.toFixed(4)},${n.dy.toFixed(4)},0,${n.s*a}deg) translateZ(${-n.z}px)`
+   });
+   ['s0', 's1', 's2', 's3'].forEach((c, i) => l3.classList.toggle(c, i === stage));
+   l3.classList.toggle('done', stage === 3)
+  }
+  
+  function next() {
+   if (!l3.classList.contains('show') || busy || stage >= 3) return;
+   busy = true;
+   stage++;
+   apply();
+   setTimeout(() => busy = false, 900);
+   if (stage === 3) { l3.classList.remove('hint');
+    ft.push(setTimeout(() => l3.classList.add('txt'), 1000)) }
+  }
+  
+  function fin(on) { ft.forEach(clearTimeout);
+   ft = [];
+   busy = false; if (on) { plane.classList.add('land');
+    stage = 0;
+    apply();
+    l3.classList.add('show');
+    ft.push(setTimeout(() => l3.classList.add('hint'), 1500)) } else { plane.classList.remove('land');
+    stage = 0;
+    l3.className = 'l3';
+    apply() } }
+  l3.addEventListener('click', next);
+  l3.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault();
+    next() } });
+  addEventListener('resize', () => { lay();
+   upd() });
+  document.fonts && document.fonts.ready.then(() => { lay();
+   upd() });
+  lay();
+  build();
+  upd();
+ </script>
+ <script>
+  (function() {
+   const L = document.getElementById('loader');
+   if (!L) return;
+   const H0 = document.documentElement;
+   let st = 0;
+   const reveal = () => { if (st >= 1) return;
+    st = 1;
+    L.classList.add('open');
+    H0.classList.remove('pre');
+    window.startReveal && startReveal();
+    setTimeout(() => L.remove(), 1500) };
+   const land = pl => { if (st >= 2) return;
+    st = 2;
+    reveal();
+    H0.classList.add('hand');
+    H0.classList.remove('plh'); if (pl) pl.remove();
+    setTimeout(() => H0.classList.remove('hand'), 160) };
+   const pl = L.querySelector('.lplane');
+   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { st = 2;
+    H0.classList.remove('pre', 'plh');
+    L.remove();
+    pl && pl.remove();
+    window.startReveal && startReveal(); return }
+   setTimeout(() => land(pl), 9000);
+   try {
+    document.body.appendChild(pl);
+    const W = innerWidth,
+     H = innerHeight,
+     NS = 'http://www.w3.org/2000/svg';
+    const svg = L.querySelector('.ltrail'),
+     tr = svg.querySelector('path'),
+     bar = L.querySelector('.lbar i');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const pe = document.getElementById('plane'),
+     ww = document.getElementById('wrap').clientWidth;
+    const tx = tg.x,
+     ty = tg.y,
+     PW = pe.offsetWidth,
+     py0 = H * .5;
+    const aE = Math.atan2(33, X(py0 + 30, ww) - X(py0 - 30, ww)) * 180 / Math.PI,
+     ca = Math.cos(aE * Math.PI / 180),
+     sa = Math.sin(aE * Math.PI / 180),
+     k = H * .14;
+    const LW = pl.offsetWidth,
+     r = PW / LW;
+    const geo = document.createElementNS(NS, 'path');
+    geo.setAttribute('d', `M ${-LW} ${H*.82} C ${W*.22} ${H*.84}, ${W*.04} ${H*.22}, ${W*.4} ${H*.26} S ${tx-ca*k} ${ty-sa*k}, ${tx} ${ty}`);
+    const len = geo.getTotalLength(),
+     pts = [];
+    for (let s = 0; s <= len; s += 5) pts.push(geo.getPointAtLength(s));
+    const DUR = 3500,
+     ease = x => 1 - Math.pow(1 - x, 2.4),
+     sm = x => x * x * (3 - 2 * x);
+    let t0 = null,
+     an = 0;
+    
+    function tick(ts) {
+     if (t0 === null) t0 = ts;
+     const x = Math.min(1, (ts - t0) / DUR),
+      p = ease(x),
+      s = len * p,
+      P = geo.getPointAtLength(s),
+      Q = geo.getPointAtLength(Math.min(len, s + 4));
+     let a = Math.atan2(Q.y - P.y, Q.x - P.x) * 180 / Math.PI;
+     const w = sm(Math.max(0, (p - .82) / .18));
+     a = a * (1 - w) + aE * w;
+     an += (a - an) * (x < 1 ? .3 : 1);
+     const sc = 1 + (r - 1) * sm(x);
+     pl.style.transform = `translate(${P.x}px,${P.y}px) translate(-50%,-50%) rotate(${an}deg) scale(${sc})`;
+     const n = Math.floor(s / 5);
+     tr.setAttribute('d', pts.slice(0, n + 1).map((o, i) => (i ? 'L' : 'M') + o.x.toFixed(1) + ' ' + o.y.toFixed(1)).join(' '));
+     bar.style.width = (x * 100) + '%';
+     if (x > .55) reveal();
+     if (x < 1) requestAnimationFrame(tick);
+     else { const f = () => { ang = aE;
+       land(pl) };
+      document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }) }
+    }
+    requestAnimationFrame(tick)
+   } catch (e) { land(pl) }
+  })();
+ </script>
+</body>
+
+</html>
